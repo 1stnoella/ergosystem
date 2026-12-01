@@ -11,6 +11,7 @@ while ($listener.IsListening) {
   $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
   if ($rel -eq '') { $rel = 'index.html' }
   $path = [IO.Path]::GetFullPath((Join-Path $root $rel))
+  if (Test-Path $path -PathType Container) { $path = Join-Path $path 'index.html' }
   if ($path.StartsWith($root) -and (Test-Path $path -PathType Leaf)) {
     $bytes = [IO.File]::ReadAllBytes($path)
     $ext = [IO.Path]::GetExtension($path).ToLower()
