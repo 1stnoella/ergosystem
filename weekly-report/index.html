@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에르고시스템 매출 분석</title>
+<link rel="stylesheet" href="css/styles.css">
+</head><body><div id="dash-root">
+<div class="es">
+  <header class="es-head">
+    <div class="es-title">
+      <h1>에르고시스템 매출 분석</h1>
+      <p class="es-take"><b data-draw="cell" data-source="monthly_cmp" data-field="ym" data-wt="ym={m}" data-fmt="ym">—</b> 매출 <b data-draw="cell" data-source="monthly_cmp" data-field="sale" data-wt="ym={m}" data-fmt="won">—</b>, 전년 동월 대비 <b data-draw="cell" data-source="monthly_cmp" data-field="sale_g" data-wt="ym={m}" data-fmt="g">—</b> · 연 누적 <b data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale" data-wt="ym={m}" data-fmt="won">—</b>, 전년 동기 대비 <b data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale_g" data-wt="ym={m}" data-fmt="g">—</b></p>
+    </div>
+    <label class="es-pick">기준월 <select data-draw="month" data-source="monthly_cmp" aria-label="기준월"></select></label>
+  </header>
+  <p class="es-note"><b>데이터 기준: 2026년 매출 시트 2026-11-30까지 (스냅샷 생성 2026-12-01, 실시간 아님)</b> · 매출 = 판매가 합계(취소는 마이너스로 차감) · 할인율 = 1 − 판매가 ÷ 정상가 · 실매출가 = 시트의 실매출가 합계 · 당사 상품권 = 자사부담금액 · 최종 할인율 = (정상가 − (실매출가 − 당사 상품권)) ÷ 정상가 · 판매수량은 상품리스트의 정상 상품만(리프트·Capisco H/R·MARINA(B)·배터리·BLOCK·BACK·Foot-ring 모델, GR-N(A)·GR-B(A)·배터리(CLEMENT)·CL-BATTERY HOLDER, 소모품·파트·사은품 제외, 판매가 0원인 주문 제외, SYSTEM4 구성품은 포함). 최신월은 데이터 마지막 날까지를 전년 같은 날짜와 비교합니다.</p>
+  <nav class="es-tabs" role="tablist">
+    <button role="tab" data-tab="total" aria-selected="true">1. 전체 매출</button>
+    <button role="tab" data-tab="stores" aria-selected="false">2. 판매처별</button>
+    <button role="tab" data-tab="brands" aria-selected="false">3. 브랜드별</button>
+    <button role="tab" data-tab="models" aria-selected="false">4. 모델별</button>
+    <button role="tab" data-tab="weekly" aria-selected="false">5. 주간/월간 판매 수량</button>
+    <button role="tab" data-tab="competitors" aria-selected="false">6. 동업계 매출 현황</button>
+  </nav>
+
+  <section id="total" class="es-page">
+    <div class="es-tiles">
+      <div class="es-tile"><span>당월 매출</span><b data-draw="cell" data-source="monthly_cmp" data-field="sale" data-wt="ym={m}" data-fmt="won">—</b><small>전년 동월 대비 <i data-draw="cell" data-source="monthly_cmp" data-field="sale_g" data-wt="ym={m}" data-fmt="g">—</i></small></div>
+      <div class="es-tile"><span>연 누적 매출</span><b data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale" data-wt="ym={m}" data-fmt="won">—</b><small>전년 동기 대비 <i data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale_g" data-wt="ym={m}" data-fmt="g">—</i></small></div>
+      <div class="es-tile"><span>당월 판매수량</span><b data-draw="cell" data-source="monthly_cmp" data-field="qty" data-wt="ym={m}" data-fmt="int">—</b><small>전년 동월 대비 <i data-draw="cell" data-source="monthly_cmp" data-field="qty_g" data-wt="ym={m}" data-fmt="g">—</i></small></div>
+      <div class="es-tile"><span>당월 최종 할인율</span><b data-draw="cell" data-source="monthly_cmp" data-field="fdisc" data-wt="ym={m}" data-fmt="pct">—</b><small>판매가 할인율 <i data-draw="cell" data-source="monthly_cmp" data-field="disc" data-wt="ym={m}" data-fmt="pct">—</i></small></div>
+    </div>
+
+    <div class="es-card" id="total-summary">
+      <h2>월 · 연 누적 전체 매출</h2>
+      <p class="es-sub">당월과 1월부터 누적, 전년 같은 기간과 비교</p>
+      <div class="es-scroll"><table class="es-table">
+        <thead><tr><th class="es-txt">구분</th><th class="es-num">정상가</th><th class="es-num">판매가</th><th class="es-num">할인율</th><th class="es-num">실매출가</th><th class="es-num">당사 상품권</th><th class="es-num">최종 할인율</th><th class="es-num">판매수량</th></tr></thead>
+        <tbody><tr><th scope="row">당월</th><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="list" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="sale" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="disc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="real" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="voucher" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="fdisc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="qty" data-wt="ym={m}" data-fmt="int">—</span></td></tr><tr><th scope="row">전년 동월</th><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_list" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_sale" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_disc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_real" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_voucher" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_fdisc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="py_qty" data-wt="ym={m}" data-fmt="int">—</span></td></tr>
+          <tr class="es-g"><th scope="row">전년 동월 대비</th><td></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="sale_g" data-wt="ym={m}" data-fmt="g">—</span></td><td></td><td></td><td></td><td></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="qty_g" data-wt="ym={m}" data-fmt="g">—</span></td></tr>
+          <tr><th scope="row">연 누적</th><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_list" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_disc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_real" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_voucher" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_fdisc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_qty" data-wt="ym={m}" data-fmt="int">—</span></td></tr><tr><th scope="row">전년 동기 누적</th><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_list" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_sale" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_disc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_real" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_voucher" data-wt="ym={m}" data-fmt="won">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_fdisc" data-wt="ym={m}" data-fmt="pct">—</span></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="pytd_qty" data-wt="ym={m}" data-fmt="int">—</span></td></tr>
+          <tr class="es-g"><th scope="row">전년 동기 대비</th><td></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_sale_g" data-wt="ym={m}" data-fmt="g">—</span></td><td></td><td></td><td></td><td></td><td class="es-num"><span data-draw="cell" data-source="monthly_cmp" data-field="ytd_qty_g" data-wt="ym={m}" data-fmt="g">—</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="es-card" id="daily-chart">
+      <h2>일자별 매출 추이</h2>
+      <p class="es-sub">막대: 당월 판매가 · 선: 전년 같은 날 판매가</p>
+      <div class="es-chart" data-draw="dailyChart" data-source="daily_cmp"></div>
+    </div>
+
+    <div class="es-card" id="daily-table">
+      <h2>1-1. 당월 일자별 매출 요약 · 전년 동월 동일자 · 신장률</h2>
+      <p class="es-sub">단위: 원. 신장률은 판매가 기준</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky" data-source="daily_cmp" data-row-key="date">
+        <thead>
+          <tr class="es-band"><th colspan="2"></th><th colspan="5">당월</th><th colspan="5">전년 동월 동일자</th><th></th></tr>
+          <tr><th data-field="date" class="es-txt">일자</th><th data-field="dow" class="es-txt">요일</th><th data-field="list" class="es-num">정상가</th><th data-field="sale" class="es-num">판매가</th><th data-field="disc" class="es-num">할인율</th><th data-field="voucher" class="es-num">당사 상품권</th><th data-field="fdisc" class="es-num">최종 할인율</th><th data-field="py_list" class="es-num">정상가</th><th data-field="py_sale" class="es-num">판매가</th><th data-field="py_disc" class="es-num">할인율</th><th data-field="py_voucher" class="es-num">당사 상품권</th><th data-field="py_fdisc" class="es-num">최종 할인율</th><th data-field="sale_g" class="es-num">신장률</th></tr>
+        </thead>
+        <tbody data-draw="dailyTable"></tbody>
+      </table></div>
+    </div>
+
+    <div class="es-grid2">
+      <div class="es-card" id="channel-month">
+        <h2>1-2. 당월 매출처 기준별 요약</h2>
+        <p class="es-sub">오프라인 = 백화점 + 본사 + 기타(협찬 등) · 단위: 원</p>
+        <div class="es-scroll"><table class="es-table" data-source="channel_cmp" data-row-key="key">
+          <thead><tr><th data-field="ch" class="es-txt">매출처</th><th data-field="list" class="es-num">정상가</th><th data-field="sale" class="es-num">판매가</th><th data-field="disc" class="es-num">할인율</th><th data-field="real" class="es-num">실매출가</th><th data-field="voucher" class="es-num">당사 상품권</th><th data-field="fdisc" class="es-num">최종 할인율</th><th data-field="qty" class="es-num">판매수량</th><th data-field="py_sale" class="es-num">전년 판매가</th><th data-field="sale_g" class="es-num">신장률</th></tr></thead>
+          <tbody data-draw="chanMonth"></tbody>
+        </table></div>
+      </div>
+      <div class="es-card" id="channel-ytd">
+        <h2>1-3. 연 누적 매출처 기준별 요약</h2>
+        <p class="es-sub">1월 1일부터 기준월까지 · 단위: 원</p>
+        <div class="es-scroll"><table class="es-table" data-source="channel_cmp" data-row-key="key">
+          <thead><tr><th data-field="ch" class="es-txt">매출처</th><th data-field="ytd_list" class="es-num">정상가</th><th data-field="ytd_sale" class="es-num">판매가</th><th data-field="ytd_disc" class="es-num">할인율</th><th data-field="ytd_real" class="es-num">실매출가</th><th data-field="ytd_voucher" class="es-num">당사 상품권</th><th data-field="ytd_fdisc" class="es-num">최종 할인율</th><th data-field="ytd_qty" class="es-num">판매수량</th><th data-field="pytd_sale" class="es-num">전년 판매가</th><th data-field="ytd_sale_g" class="es-num">신장률</th></tr></thead>
+          <tbody data-draw="chanYtd"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stores" class="es-page" hidden>
+    <div class="es-card" id="store-matrix">
+      <h2>2. 판매처별 매출 현황</h2>
+      <p class="es-sub">기준월에 매출이 있는 판매처만 표시 · 신세계 · 현대 · 롯데 · 갤러리아 · 온라인 · 기타(본사·협찬·AK 등)로 묶음 · 금액 단위: 천원 · 신장률은 전년 동월/동기간 대비</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky es-matrix" data-source="store_month" data-row-key="key">
+        <thead>
+          <tr><th data-field="grp" class="es-txt es-c1">구분</th><th data-field="store" class="es-txt es-c2">판매처</th><th data-field="d01" class="es-day" data-day="1">1<span class="es-dow" data-draw="dow" data-day="1">—</span></th><th data-field="d02" class="es-day" data-day="2">2<span class="es-dow" data-draw="dow" data-day="2">—</span></th><th data-field="d03" class="es-day" data-day="3">3<span class="es-dow" data-draw="dow" data-day="3">—</span></th><th data-field="d04" class="es-day" data-day="4">4<span class="es-dow" data-draw="dow" data-day="4">—</span></th><th data-field="d05" class="es-day" data-day="5">5<span class="es-dow" data-draw="dow" data-day="5">—</span></th><th data-field="d06" class="es-day" data-day="6">6<span class="es-dow" data-draw="dow" data-day="6">—</span></th><th data-field="d07" class="es-day" data-day="7">7<span class="es-dow" data-draw="dow" data-day="7">—</span></th><th data-field="d08" class="es-day" data-day="8">8<span class="es-dow" data-draw="dow" data-day="8">—</span></th><th data-field="d09" class="es-day" data-day="9">9<span class="es-dow" data-draw="dow" data-day="9">—</span></th><th data-field="d10" class="es-day" data-day="10">10<span class="es-dow" data-draw="dow" data-day="10">—</span></th><th data-field="d11" class="es-day" data-day="11">11<span class="es-dow" data-draw="dow" data-day="11">—</span></th><th data-field="d12" class="es-day" data-day="12">12<span class="es-dow" data-draw="dow" data-day="12">—</span></th><th data-field="d13" class="es-day" data-day="13">13<span class="es-dow" data-draw="dow" data-day="13">—</span></th><th data-field="d14" class="es-day" data-day="14">14<span class="es-dow" data-draw="dow" data-day="14">—</span></th><th data-field="d15" class="es-day" data-day="15">15<span class="es-dow" data-draw="dow" data-day="15">—</span></th><th data-field="d16" class="es-day" data-day="16">16<span class="es-dow" data-draw="dow" data-day="16">—</span></th><th data-field="d17" class="es-day" data-day="17">17<span class="es-dow" data-draw="dow" data-day="17">—</span></th><th data-field="d18" class="es-day" data-day="18">18<span class="es-dow" data-draw="dow" data-day="18">—</span></th><th data-field="d19" class="es-day" data-day="19">19<span class="es-dow" data-draw="dow" data-day="19">—</span></th><th data-field="d20" class="es-day" data-day="20">20<span class="es-dow" data-draw="dow" data-day="20">—</span></th><th data-field="d21" class="es-day" data-day="21">21<span class="es-dow" data-draw="dow" data-day="21">—</span></th><th data-field="d22" class="es-day" data-day="22">22<span class="es-dow" data-draw="dow" data-day="22">—</span></th><th data-field="d23" class="es-day" data-day="23">23<span class="es-dow" data-draw="dow" data-day="23">—</span></th><th data-field="d24" class="es-day" data-day="24">24<span class="es-dow" data-draw="dow" data-day="24">—</span></th><th data-field="d25" class="es-day" data-day="25">25<span class="es-dow" data-draw="dow" data-day="25">—</span></th><th data-field="d26" class="es-day" data-day="26">26<span class="es-dow" data-draw="dow" data-day="26">—</span></th><th data-field="d27" class="es-day" data-day="27">27<span class="es-dow" data-draw="dow" data-day="27">—</span></th><th data-field="d28" class="es-day" data-day="28">28<span class="es-dow" data-draw="dow" data-day="28">—</span></th><th data-field="d29" class="es-day" data-day="29">29<span class="es-dow" data-draw="dow" data-day="29">—</span></th><th data-field="d30" class="es-day" data-day="30">30<span class="es-dow" data-draw="dow" data-day="30">—</span></th><th data-field="d31" class="es-day" data-day="31">31<span class="es-dow" data-draw="dow" data-day="31">—</span></th><th data-field="m_sale" class="es-num">월 누적</th><th data-field="py_m_sale" class="es-num">전년 동월</th><th data-field="m_g" class="es-num">월 신장률</th><th data-field="ytd_sale" class="es-num">연 누적</th><th data-field="pytd_sale" class="es-num">전년 동기</th><th data-field="ytd_g" class="es-num">연 신장률</th><th data-field="m_qty" class="es-num">월 수량</th><th data-field="py_m_qty" class="es-num">전년 동월 수량</th><th data-field="ytd_qty" class="es-num">연 누적 수량</th><th data-field="pytd_qty" class="es-num">전년 동기 수량</th></tr>
+        </thead>
+        <tbody data-draw="storeMatrix"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="store-qty">
+      <h2>2-1. 판매처별 판매 수량</h2>
+      <p class="es-sub">기준월에 매출이 있는 판매처만 표시 · 정상품 판매수량(리프트·소모품·파트·사은품 등 제외) · 일자별, 월·연 누적과 전년 동월/동기간 대비 신장률</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky es-matrix" data-source="store_month" data-row-key="key">
+        <thead>
+          <tr><th data-field="grp" class="es-txt es-c1">구분</th><th data-field="store" class="es-txt es-c2">판매처</th><th data-field="q01" class="es-day" data-day="1">1<span class="es-dow" data-draw="dow" data-day="1">—</span></th><th data-field="q02" class="es-day" data-day="2">2<span class="es-dow" data-draw="dow" data-day="2">—</span></th><th data-field="q03" class="es-day" data-day="3">3<span class="es-dow" data-draw="dow" data-day="3">—</span></th><th data-field="q04" class="es-day" data-day="4">4<span class="es-dow" data-draw="dow" data-day="4">—</span></th><th data-field="q05" class="es-day" data-day="5">5<span class="es-dow" data-draw="dow" data-day="5">—</span></th><th data-field="q06" class="es-day" data-day="6">6<span class="es-dow" data-draw="dow" data-day="6">—</span></th><th data-field="q07" class="es-day" data-day="7">7<span class="es-dow" data-draw="dow" data-day="7">—</span></th><th data-field="q08" class="es-day" data-day="8">8<span class="es-dow" data-draw="dow" data-day="8">—</span></th><th data-field="q09" class="es-day" data-day="9">9<span class="es-dow" data-draw="dow" data-day="9">—</span></th><th data-field="q10" class="es-day" data-day="10">10<span class="es-dow" data-draw="dow" data-day="10">—</span></th><th data-field="q11" class="es-day" data-day="11">11<span class="es-dow" data-draw="dow" data-day="11">—</span></th><th data-field="q12" class="es-day" data-day="12">12<span class="es-dow" data-draw="dow" data-day="12">—</span></th><th data-field="q13" class="es-day" data-day="13">13<span class="es-dow" data-draw="dow" data-day="13">—</span></th><th data-field="q14" class="es-day" data-day="14">14<span class="es-dow" data-draw="dow" data-day="14">—</span></th><th data-field="q15" class="es-day" data-day="15">15<span class="es-dow" data-draw="dow" data-day="15">—</span></th><th data-field="q16" class="es-day" data-day="16">16<span class="es-dow" data-draw="dow" data-day="16">—</span></th><th data-field="q17" class="es-day" data-day="17">17<span class="es-dow" data-draw="dow" data-day="17">—</span></th><th data-field="q18" class="es-day" data-day="18">18<span class="es-dow" data-draw="dow" data-day="18">—</span></th><th data-field="q19" class="es-day" data-day="19">19<span class="es-dow" data-draw="dow" data-day="19">—</span></th><th data-field="q20" class="es-day" data-day="20">20<span class="es-dow" data-draw="dow" data-day="20">—</span></th><th data-field="q21" class="es-day" data-day="21">21<span class="es-dow" data-draw="dow" data-day="21">—</span></th><th data-field="q22" class="es-day" data-day="22">22<span class="es-dow" data-draw="dow" data-day="22">—</span></th><th data-field="q23" class="es-day" data-day="23">23<span class="es-dow" data-draw="dow" data-day="23">—</span></th><th data-field="q24" class="es-day" data-day="24">24<span class="es-dow" data-draw="dow" data-day="24">—</span></th><th data-field="q25" class="es-day" data-day="25">25<span class="es-dow" data-draw="dow" data-day="25">—</span></th><th data-field="q26" class="es-day" data-day="26">26<span class="es-dow" data-draw="dow" data-day="26">—</span></th><th data-field="q27" class="es-day" data-day="27">27<span class="es-dow" data-draw="dow" data-day="27">—</span></th><th data-field="q28" class="es-day" data-day="28">28<span class="es-dow" data-draw="dow" data-day="28">—</span></th><th data-field="q29" class="es-day" data-day="29">29<span class="es-dow" data-draw="dow" data-day="29">—</span></th><th data-field="q30" class="es-day" data-day="30">30<span class="es-dow" data-draw="dow" data-day="30">—</span></th><th data-field="q31" class="es-day" data-day="31">31<span class="es-dow" data-draw="dow" data-day="31">—</span></th><th data-field="m_qty" class="es-num">월 수량</th><th data-field="py_m_qty" class="es-num">전년 동월</th><th data-field="m_qg" class="es-num">월 신장률</th><th data-field="ytd_qty" class="es-num">연 누적</th><th data-field="pytd_qty" class="es-num">전년 동기</th><th data-field="ytd_qg" class="es-num">연 신장률</th></tr>
+        </thead>
+        <tbody data-draw="storeQty"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="brands" class="es-page" hidden>
+    <div class="es-card" id="brand-chart">
+      <h2>브랜드별 당월 매출</h2>
+      <p class="es-sub">막대: 당월 · 얇은 막대: 전년 동월</p>
+      <div class="es-chart" data-draw="brandChart" data-source="brand_month"></div>
+    </div>
+    <div class="es-card" id="brand-month">
+      <h2>3-1 · 3-3. 브랜드별 당월 매출 · 수량 · 점유율 · 평단가</h2>
+      <p class="es-sub">단위: 원 · 평단가 = 수량 집계 대상 상품 매출 ÷ 판매수량</p>
+      <div class="es-scroll"><table class="es-table" data-source="brand_month" data-row-key="key">
+        <thead>
+          <tr class="es-band"><th></th><th colspan="4">당월</th><th colspan="4">전년 동월</th><th></th></tr>
+          <tr><th data-field="brand" class="es-txt">브랜드</th><th data-field="m_sale" class="es-num">매출</th><th data-field="m_qty" class="es-num">수량</th><th data-field="m_share" class="es-num">점유율</th><th data-field="m_avg" class="es-num">평단가</th><th data-field="py_m_sale" class="es-num">매출</th><th data-field="py_m_qty" class="es-num">수량</th><th data-field="py_m_share" class="es-num">점유율</th><th data-field="py_m_avg" class="es-num">평단가</th><th data-field="m_g" class="es-num">매출 신장률</th></tr>
+        </thead>
+        <tbody data-draw="brandMonth"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="brand-ytd">
+      <h2>브랜드별 연 누적 매출 · 수량 · 점유율 · 평단가</h2>
+      <p class="es-sub">1월 1일부터 기준월까지, 전년 같은 기간과 비교 · 단위: 원</p>
+      <div class="es-scroll"><table class="es-table" data-source="brand_month" data-row-key="key">
+        <thead>
+          <tr class="es-band"><th></th><th colspan="4">연 누적</th><th colspan="4">전년 동기간</th><th></th></tr>
+          <tr><th data-field="brand" class="es-txt">브랜드</th><th data-field="ytd_sale" class="es-num">매출</th><th data-field="ytd_qty" class="es-num">수량</th><th data-field="ytd_share" class="es-num">점유율</th><th data-field="ytd_avg" class="es-num">평단가</th><th data-field="pytd_sale" class="es-num">매출</th><th data-field="pytd_qty" class="es-num">수량</th><th data-field="pytd_share" class="es-num">점유율</th><th data-field="pytd_avg" class="es-num">평단가</th><th data-field="ytd_g" class="es-num">매출 신장률</th></tr>
+        </thead>
+        <tbody data-draw="brandYtd"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="brand-daily">
+      <h2>3-2. 브랜드별 일자 매출 · 전년 대비 일별 신장률</h2>
+      <p class="es-sub">금년·전년 금액 단위: 천원 · 신장률 = 금년 ÷ 전년 − 1 (전년 매출이 없는 날은 –)</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky es-matrix" data-source="brand_daily" data-row-key="key">
+        <thead><tr><th data-field="brand" class="es-txt es-c1">브랜드</th><th data-field="metric" class="es-txt es-c2">구분</th><th data-field="d01" class="es-day" data-day="1">1<span class="es-dow" data-draw="dow" data-day="1">—</span></th><th data-field="d02" class="es-day" data-day="2">2<span class="es-dow" data-draw="dow" data-day="2">—</span></th><th data-field="d03" class="es-day" data-day="3">3<span class="es-dow" data-draw="dow" data-day="3">—</span></th><th data-field="d04" class="es-day" data-day="4">4<span class="es-dow" data-draw="dow" data-day="4">—</span></th><th data-field="d05" class="es-day" data-day="5">5<span class="es-dow" data-draw="dow" data-day="5">—</span></th><th data-field="d06" class="es-day" data-day="6">6<span class="es-dow" data-draw="dow" data-day="6">—</span></th><th data-field="d07" class="es-day" data-day="7">7<span class="es-dow" data-draw="dow" data-day="7">—</span></th><th data-field="d08" class="es-day" data-day="8">8<span class="es-dow" data-draw="dow" data-day="8">—</span></th><th data-field="d09" class="es-day" data-day="9">9<span class="es-dow" data-draw="dow" data-day="9">—</span></th><th data-field="d10" class="es-day" data-day="10">10<span class="es-dow" data-draw="dow" data-day="10">—</span></th><th data-field="d11" class="es-day" data-day="11">11<span class="es-dow" data-draw="dow" data-day="11">—</span></th><th data-field="d12" class="es-day" data-day="12">12<span class="es-dow" data-draw="dow" data-day="12">—</span></th><th data-field="d13" class="es-day" data-day="13">13<span class="es-dow" data-draw="dow" data-day="13">—</span></th><th data-field="d14" class="es-day" data-day="14">14<span class="es-dow" data-draw="dow" data-day="14">—</span></th><th data-field="d15" class="es-day" data-day="15">15<span class="es-dow" data-draw="dow" data-day="15">—</span></th><th data-field="d16" class="es-day" data-day="16">16<span class="es-dow" data-draw="dow" data-day="16">—</span></th><th data-field="d17" class="es-day" data-day="17">17<span class="es-dow" data-draw="dow" data-day="17">—</span></th><th data-field="d18" class="es-day" data-day="18">18<span class="es-dow" data-draw="dow" data-day="18">—</span></th><th data-field="d19" class="es-day" data-day="19">19<span class="es-dow" data-draw="dow" data-day="19">—</span></th><th data-field="d20" class="es-day" data-day="20">20<span class="es-dow" data-draw="dow" data-day="20">—</span></th><th data-field="d21" class="es-day" data-day="21">21<span class="es-dow" data-draw="dow" data-day="21">—</span></th><th data-field="d22" class="es-day" data-day="22">22<span class="es-dow" data-draw="dow" data-day="22">—</span></th><th data-field="d23" class="es-day" data-day="23">23<span class="es-dow" data-draw="dow" data-day="23">—</span></th><th data-field="d24" class="es-day" data-day="24">24<span class="es-dow" data-draw="dow" data-day="24">—</span></th><th data-field="d25" class="es-day" data-day="25">25<span class="es-dow" data-draw="dow" data-day="25">—</span></th><th data-field="d26" class="es-day" data-day="26">26<span class="es-dow" data-draw="dow" data-day="26">—</span></th><th data-field="d27" class="es-day" data-day="27">27<span class="es-dow" data-draw="dow" data-day="27">—</span></th><th data-field="d28" class="es-day" data-day="28">28<span class="es-dow" data-draw="dow" data-day="28">—</span></th><th data-field="d29" class="es-day" data-day="29">29<span class="es-dow" data-draw="dow" data-day="29">—</span></th><th data-field="d30" class="es-day" data-day="30">30<span class="es-dow" data-draw="dow" data-day="30">—</span></th><th data-field="d31" class="es-day" data-day="31">31<span class="es-dow" data-draw="dow" data-day="31">—</span></th><th data-field="total" class="es-num">월 합계</th></tr></thead>
+        <tbody data-draw="brandDaily"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="models" class="es-page" hidden>
+    <div class="es-card" id="model-table">
+      <h2>4. 브랜드 · 모델별 판매수량 · 매출 (정상품 기준)</h2>
+      <p class="es-sub">4-1 당월 · 4-2 연 누적 · 4-3 전년 동월과 신장률 · 단위: 원</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky" data-source="model_month" data-row-key="key">
+        <thead>
+          <tr class="es-band"><th colspan="2"></th><th colspan="2">당월</th><th colspan="2">연 누적</th><th colspan="2">전년 동월</th><th colspan="2">신장률</th></tr>
+          <tr><th data-field="brand" class="es-txt">브랜드</th><th data-field="model" class="es-txt">모델</th><th data-field="m_qty" class="es-num">수량</th><th data-field="m_sale" class="es-num">매출</th><th data-field="ytd_qty" class="es-num">수량</th><th data-field="ytd_sale" class="es-num">매출</th><th data-field="py_m_qty" class="es-num">수량</th><th data-field="py_m_sale" class="es-num">매출</th><th data-field="qty_g" class="es-num">수량</th><th data-field="sale_g" class="es-num">매출</th></tr>
+        </thead>
+        <tbody data-draw="modelTable"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="weekly" class="es-page" hidden>
+    <div class="es-card" id="month-models">
+      <h2>5-1. 월별 브랜드 · 모델별 판매수량 (기준월 / 누적)</h2>
+      <p class="es-sub">1월부터 기준월까지 월별 수량과 기준월 수량, 1월~기준월 누적 · 정상품 기준</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky" data-source="model_mq" data-row-key="key">
+        <thead><tr><th data-field="brand" class="es-txt">브랜드</th><th data-field="model" class="es-txt">모델</th><th data-field="m01" class="es-num es-mon" data-mon="1">1월</th><th data-field="m02" class="es-num es-mon" data-mon="2">2월</th><th data-field="m03" class="es-num es-mon" data-mon="3">3월</th><th data-field="m04" class="es-num es-mon" data-mon="4">4월</th><th data-field="m05" class="es-num es-mon" data-mon="5">5월</th><th data-field="m06" class="es-num es-mon" data-mon="6">6월</th><th data-field="m07" class="es-num es-mon" data-mon="7">7월</th><th data-field="m08" class="es-num es-mon" data-mon="8">8월</th><th data-field="m09" class="es-num es-mon" data-mon="9">9월</th><th data-field="m10" class="es-num es-mon" data-mon="10">10월</th><th data-field="m11" class="es-num es-mon" data-mon="11">11월</th><th data-field="m12" class="es-num es-mon" data-mon="12">12월</th><th data-field="cur" class="es-num">기준월</th><th data-field="ytd" class="es-num">누적</th></tr></thead>
+        <tbody data-draw="monthModels"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="month-models-sale">
+      <h2>5-2. 월별 브랜드 · 모델별 매출 (기준월 / 누적)</h2>
+      <p class="es-sub">1월부터 기준월까지 월별 판매가 매출과 기준월 매출, 1월~기준월 누적 · 정상품 기준 · 단위: 천원</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky" data-source="model_mq" data-row-key="key">
+        <thead><tr><th data-field="brand" class="es-txt">브랜드</th><th data-field="model" class="es-txt">모델</th><th data-field="s01" class="es-num es-mon" data-mon="1">1월</th><th data-field="s02" class="es-num es-mon" data-mon="2">2월</th><th data-field="s03" class="es-num es-mon" data-mon="3">3월</th><th data-field="s04" class="es-num es-mon" data-mon="4">4월</th><th data-field="s05" class="es-num es-mon" data-mon="5">5월</th><th data-field="s06" class="es-num es-mon" data-mon="6">6월</th><th data-field="s07" class="es-num es-mon" data-mon="7">7월</th><th data-field="s08" class="es-num es-mon" data-mon="8">8월</th><th data-field="s09" class="es-num es-mon" data-mon="9">9월</th><th data-field="s10" class="es-num es-mon" data-mon="10">10월</th><th data-field="s11" class="es-num es-mon" data-mon="11">11월</th><th data-field="s12" class="es-num es-mon" data-mon="12">12월</th><th data-field="scur" class="es-num">기준월</th><th data-field="sytd" class="es-num">누적</th></tr></thead>
+        <tbody data-draw="monthModelsSale"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="week-models">
+      <h2>5-3. 주차별 브랜드 · 모델별 판매수량 (2026년 전체)</h2>
+      <p class="es-sub">2026년 연간 주차(월요일 시작, 1주차는 1/1~1/4) · 주차 아래 날짜는 그 주의 시작일 · 기준월 선택과 상관없이 데이터 마지막 주까지</p>
+      <div class="es-scroll es-tall"><table class="es-table es-sticky es-matrix" data-source="model_wk_year" data-row-key="key">
+        <thead><tr><th data-field="brand" class="es-txt es-c1">브랜드</th><th data-field="model" class="es-txt es-c2">모델</th><th data-field="w01" class="es-num es-wk" data-wk="1">1주<span class="es-dow">1/1~</span></th><th data-field="w02" class="es-num es-wk" data-wk="2">2주<span class="es-dow">1/5~</span></th><th data-field="w03" class="es-num es-wk" data-wk="3">3주<span class="es-dow">1/12~</span></th><th data-field="w04" class="es-num es-wk" data-wk="4">4주<span class="es-dow">1/19~</span></th><th data-field="w05" class="es-num es-wk" data-wk="5">5주<span class="es-dow">1/26~</span></th><th data-field="w06" class="es-num es-wk" data-wk="6">6주<span class="es-dow">2/2~</span></th><th data-field="w07" class="es-num es-wk" data-wk="7">7주<span class="es-dow">2/9~</span></th><th data-field="w08" class="es-num es-wk" data-wk="8">8주<span class="es-dow">2/16~</span></th><th data-field="w09" class="es-num es-wk" data-wk="9">9주<span class="es-dow">2/23~</span></th><th data-field="w10" class="es-num es-wk" data-wk="10">10주<span class="es-dow">3/2~</span></th><th data-field="w11" class="es-num es-wk" data-wk="11">11주<span class="es-dow">3/9~</span></th><th data-field="w12" class="es-num es-wk" data-wk="12">12주<span class="es-dow">3/16~</span></th><th data-field="w13" class="es-num es-wk" data-wk="13">13주<span class="es-dow">3/23~</span></th><th data-field="w14" class="es-num es-wk" data-wk="14">14주<span class="es-dow">3/30~</span></th><th data-field="w15" class="es-num es-wk" data-wk="15">15주<span class="es-dow">4/6~</span></th><th data-field="w16" class="es-num es-wk" data-wk="16">16주<span class="es-dow">4/13~</span></th><th data-field="w17" class="es-num es-wk" data-wk="17">17주<span class="es-dow">4/20~</span></th><th data-field="w18" class="es-num es-wk" data-wk="18">18주<span class="es-dow">4/27~</span></th><th data-field="w19" class="es-num es-wk" data-wk="19">19주<span class="es-dow">5/4~</span></th><th data-field="w20" class="es-num es-wk" data-wk="20">20주<span class="es-dow">5/11~</span></th><th data-field="w21" class="es-num es-wk" data-wk="21">21주<span class="es-dow">5/18~</span></th><th data-field="w22" class="es-num es-wk" data-wk="22">22주<span class="es-dow">5/25~</span></th><th data-field="w23" class="es-num es-wk" data-wk="23">23주<span class="es-dow">6/1~</span></th><th data-field="w24" class="es-num es-wk" data-wk="24">24주<span class="es-dow">6/8~</span></th><th data-field="w25" class="es-num es-wk" data-wk="25">25주<span class="es-dow">6/15~</span></th><th data-field="w26" class="es-num es-wk" data-wk="26">26주<span class="es-dow">6/22~</span></th><th data-field="w27" class="es-num es-wk" data-wk="27">27주<span class="es-dow">6/29~</span></th><th data-field="w28" class="es-num es-wk" data-wk="28">28주<span class="es-dow">7/6~</span></th><th data-field="w29" class="es-num es-wk" data-wk="29">29주<span class="es-dow">7/13~</span></th><th data-field="w30" class="es-num es-wk" data-wk="30">30주<span class="es-dow">7/20~</span></th><th data-field="w31" class="es-num es-wk" data-wk="31">31주<span class="es-dow">7/27~</span></th><th data-field="w32" class="es-num es-wk" data-wk="32">32주<span class="es-dow">8/3~</span></th><th data-field="w33" class="es-num es-wk" data-wk="33">33주<span class="es-dow">8/10~</span></th><th data-field="w34" class="es-num es-wk" data-wk="34">34주<span class="es-dow">8/17~</span></th><th data-field="w35" class="es-num es-wk" data-wk="35">35주<span class="es-dow">8/24~</span></th><th data-field="w36" class="es-num es-wk" data-wk="36">36주<span class="es-dow">8/31~</span></th><th data-field="w37" class="es-num es-wk" data-wk="37">37주<span class="es-dow">9/7~</span></th><th data-field="w38" class="es-num es-wk" data-wk="38">38주<span class="es-dow">9/14~</span></th><th data-field="w39" class="es-num es-wk" data-wk="39">39주<span class="es-dow">9/21~</span></th><th data-field="w40" class="es-num es-wk" data-wk="40">40주<span class="es-dow">9/28~</span></th><th data-field="w41" class="es-num es-wk" data-wk="41">41주<span class="es-dow">10/5~</span></th><th data-field="w42" class="es-num es-wk" data-wk="42">42주<span class="es-dow">10/12~</span></th><th data-field="w43" class="es-num es-wk" data-wk="43">43주<span class="es-dow">10/19~</span></th><th data-field="w44" class="es-num es-wk" data-wk="44">44주<span class="es-dow">10/26~</span></th><th data-field="w45" class="es-num es-wk" data-wk="45">45주<span class="es-dow">11/2~</span></th><th data-field="w46" class="es-num es-wk" data-wk="46">46주<span class="es-dow">11/9~</span></th><th data-field="w47" class="es-num es-wk" data-wk="47">47주<span class="es-dow">11/16~</span></th><th data-field="w48" class="es-num es-wk" data-wk="48">48주<span class="es-dow">11/23~</span></th><th data-field="w49" class="es-num es-wk" data-wk="49">49주<span class="es-dow">11/30~</span></th><th data-field="w50" class="es-num es-wk" data-wk="50">50주<span class="es-dow">12/7~</span></th><th data-field="w51" class="es-num es-wk" data-wk="51">51주<span class="es-dow">12/14~</span></th><th data-field="w52" class="es-num es-wk" data-wk="52">52주<span class="es-dow">12/21~</span></th><th data-field="w53" class="es-num es-wk" data-wk="53">53주<span class="es-dow">12/28~</span></th><th data-field="total" class="es-num">연 합계</th></tr></thead>
+        <tbody data-draw="weekModelsYear"></tbody>
+      </table></div>
+    </div>
+    <div class="es-card" id="week-brand">
+      <div class="es-cardhead">
+        <div><h2>5-4. 브랜드 주차별 판매수량 추이</h2>
+        <p class="es-sub">실선: 2026년 · 점선: 2025년</p></div>
+        <label class="es-pick">브랜드 <select data-draw="wbrand" data-source="weekly_trend" aria-label="브랜드"></select></label>
+      </div>
+      <div class="es-chart" data-draw="weekBrand" data-source="weekly_trend"></div>
+    </div>
+    <div class="es-card" id="week-total">
+      <h2>5-5. 전체 상품 주차별 판매수량 추이</h2>
+      <p class="es-sub">연간 주차(월요일 시작) · 실선: 2026년 · 점선: 2025년</p>
+      <div class="es-chart" data-draw="weekTotal" data-source="weekly_trend"></div>
+    </div>
+  </section>
+
+  <section id="competitors" class="es-page cmp-page" hidden>
+  <header class="cmp-head">
+    <h2 class="cmp-h">6. 동업계 매출 현황 · 11월 누적</h2>
+    <p class="cmp-lede">에르고시스템은 입점 매장 평균 <b data-draw="cmpVal" data-source="cmp_kpi" data-field="자사평균" data-row="0">—</b>백만원으로 브랜드 평균 매출 <b data-draw="cmpVal" data-source="cmp_kpi" data-field="자사순위" data-row="0">—</b>위이며, <b data-draw="cmpVal" data-source="cmp_kpi" data-field="매장수" data-row="0">—</b>개 매장 중 <b data-draw="cmpVal" data-source="cmp_kpi" data-field="평균초과매장" data-row="0">—</b>곳에서 경쟁사 평균을 넘었습니다.</p>
+    <p class="cmp-note">단위: 백만원 · 기준월 선택과 별개로 매장별 동업계 엑셀(11월 말 누적, 신세계 대구는 새 파일이 없어 11월 1~22일 값) 기준, 에르고시스템 매출만 2번 탭 판매처별 11월 매출(매출 시트 마지막 날까지)로 대체 · 정리 기준: '/'·공유안함·매장 없음 등 숫자가 아닌 값은 제외, 만원 단위로 입력된 매장은 백만원으로 환산, 광교는 '11월1~11월30일' 시트 사용, 신세계 본점은 '본점(신세계)'로 표시, 매출 0은 매장 목록에만 표시하고 평균에서는 제외</p>
+  </header>
+
+  <section class="cmp-kpis">
+    <div class="cmp-card cmp-kpi"><div class="cmp-k">자사 총매출</div><div class="cmp-v" data-draw="cmpVal" data-source="cmp_kpi" data-field="자사총매출" data-row="0">—</div><div class="cmp-u">백만원 · 입점 매장 합계</div></div>
+    <div class="cmp-card cmp-kpi"><div class="cmp-k">자사 매장당 평균</div><div class="cmp-v" data-draw="cmpVal" data-source="cmp_kpi" data-field="자사평균" data-row="0">—</div><div class="cmp-u">백만원</div></div>
+    <div class="cmp-card cmp-kpi"><div class="cmp-k">평균 매출 순위</div><div class="cmp-v" data-draw="cmpVal" data-source="cmp_kpi" data-field="자사순위" data-row="0">—</div><div class="cmp-u">위 · 전체 브랜드 기준</div></div>
+    <div class="cmp-card cmp-kpi"><div class="cmp-k">비교 브랜드 수</div><div class="cmp-v" data-draw="cmpVal" data-source="cmp_kpi" data-field="브랜드수" data-row="0">—</div><div class="cmp-u">개 (자사 포함)</div></div>
+  </section>
+
+  <div class="cmp-main">
+    <section class="cmp-card cmp-rank" id="brand-rank">
+      <h2 class="cmp-sec">브랜드 평균 매출 순위</h2>
+      <p class="cmp-sub">입점 점포별 평균 매출, 높은 순 · 백만원</p>
+      <div class="cmp-scroll">
+        <table class="cmp-t" data-source="cmp_brand_avg" data-row-key="브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="점포수" class="cmp-num">점포수</th><th data-field="평균" class="cmp-num">점포별 평균매출</th></tr></thead>
+          <tbody data-draw="cmpRank"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cmp-stores-wrap" id="store-rank">
+      <h2 class="cmp-sec">매장별 브랜드 매출 순위</h2>
+      <p class="cmp-sub">각 매장 매출 높은 순 · 백만원 · 노란 줄이 에르고시스템</p>
+      <div class="cmp-stores">
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">신세계</span><h3>센텀시티</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="센텀시티"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=센텀시티">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=센텀시티">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=센텀시티">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">신세계</span><h3>대구</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="대구"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=대구">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=대구">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=대구">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">신세계</span><h3>본점</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="본점(신세계)"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=본점(신세계)">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=본점(신세계)">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=본점(신세계)">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">현대</span><h3>본점</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="본점"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=본점">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=본점">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=본점">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">현대</span><h3>판교</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="판교"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=판교">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=판교">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=판교">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">현대</span><h3>킨텍스</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="킨텍스"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=킨텍스">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=킨텍스">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=킨텍스">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">롯데</span><h3>잠실점</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="잠실점"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=잠실점">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=잠실점">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=잠실점">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">롯데</span><h3>인천점</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="인천점"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=인천점">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=인천점">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=인천점">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">롯데</span><h3>동탄</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="동탄"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=동탄">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=동탄">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=동탄">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">갤러리아</span><h3>타임월드</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="타임월드"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=타임월드">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=타임월드">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=타임월드">—</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card cmp-store">
+        <header class="cmp-sh"><span class="cmp-grp">갤러리아</span><h3>광교</h3></header>
+        <table class="cmp-t" data-source="cmp_store_rank" data-row-key="매장,브랜드">
+          <thead><tr><th data-field="순위" class="cmp-num">순위</th><th data-field="브랜드">브랜드</th><th data-field="매출" class="cmp-num">매출</th></tr></thead>
+          <tbody data-draw="cmpStore" data-store="광교"></tbody>
+        </table>
+        <dl class="cmp-sum">
+          <div><dt>경쟁사 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="평균" data-where="매장=광교">—</dd></div>
+          <div><dt>자사 − 평균</dt><dd class="cmp-num" data-draw="cmpVal" data-sign="1" data-source="cmp_store_summary" data-field="차이" data-where="매장=광교">—</dd></div>
+          <div class="cmp-ownsum"><dt>자사 매출</dt><dd class="cmp-num" data-draw="cmpVal" data-source="cmp_store_summary" data-field="자사매출" data-where="매장=광교">—</dd></div>
+        </dl>
+      </article>
+      </div>
+    </section>
+
+  </div>
+</section>
+</div>
+
+</div>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="data/snapshot.js"></script>
+<script src="js/dash-runtime.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/competitor.js"></script>
+<script src="js/main.js"></script>
+</body></html>
